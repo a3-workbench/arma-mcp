@@ -1,0 +1,10 @@
+/arma-wiki-mcp
+/arma-wiki.index.gz
+*.tmp
+
+*.zim
+*.zim??
+*.index.gz
+/.build/
+/dist/
+/coverage.out
