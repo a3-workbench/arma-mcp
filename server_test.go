@@ -24,6 +24,10 @@ const routeArticle = `<h1 id="firstHeading">Route Alpha</h1>
 <a href="../bravo/index.html#section">Again</a>
 <a href="../missing/index.html">Missing</a>
 <a href="https://example.invalid">External</a>
+<a href="//example.invalid/page">External host</a>
+<a href="data:text/plain,example">Inline data</a>
+<a href="https%3A%2F%2Fexample.invalid">Encoded scheme</a>
+<a href="example-custom:page">Custom scheme</a>
 <script>hiddenScript</script></div></div>`
 
 func TestArticleExtraction(t *testing.T) {

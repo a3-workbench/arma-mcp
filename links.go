@@ -15,21 +15,18 @@ func (e *extractor) addLink(n *html.Node, href string) {
 	if href == "" || strings.HasPrefix(href, "#") {
 		return
 	}
-	if strings.HasPrefix(href, "mailto:") || strings.HasPrefix(href, "javascript:") {
+	// Accept archive-relative references only, including after unescaping.
+	ref, err := url.Parse(href)
+	if err != nil || ref.IsAbs() || ref.Host != "" || ref.User != nil {
 		return
 	}
-	if strings.HasPrefix(href, "http://") || strings.HasPrefix(href, "https://") {
+	href = ref.Path
+	if href == "" || strings.HasPrefix(href, "//") || strings.Contains(href, "\\") {
 		return
 	}
-	// Strip fragment and query before resolving against the article path.
-	if i := strings.IndexAny(href, "#?"); i >= 0 {
-		href = href[:i]
-	}
-	if href == "" {
+	decoded, err := url.Parse(href)
+	if err != nil || decoded.IsAbs() || decoded.Host != "" {
 		return
-	}
-	if decoded, err := url.PathUnescape(href); err == nil {
-		href = decoded
 	}
 	var target string
 	if strings.HasPrefix(href, "/") {
